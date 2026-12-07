@@ -190,69 +190,75 @@ a:hover {
 .markdown-body {
   max-width: 920px;
   margin: 0 auto;
+  font-family: inherit;
+}
+
+.page-content {
+  max-width: 920px;
+  margin: 0 auto;
   overflow-wrap: break-word;
   font-size: 16px;
   line-height: 1.6;
 }
 
-.markdown-body > :first-child {
+.page-content > :first-child {
   margin-top: 0 !important;
 }
 
-.markdown-body h1,
-.markdown-body h2,
-.markdown-body h3,
-.markdown-body h4 {
+.page-content h1,
+.page-content h2,
+.page-content h3,
+.page-content h4 {
   color: var(--fg-default);
   font-weight: 600;
   line-height: 1.25;
 }
 
-.markdown-body h1 {
+.page-content h1 {
   margin: 0 0 16px;
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--border-default);
   font-size: 2em;
 }
 
-.markdown-body h2 {
+.page-content h2 {
   margin: 32px 0 16px;
   padding-bottom: 0.3em;
   border-bottom: 1px solid var(--border-default);
   font-size: 1.5em;
 }
 
-.markdown-body h3 {
+.page-content h3 {
   margin: 24px 0 12px;
   font-size: 1.25em;
 }
 
-.markdown-body p,
-.markdown-body ul,
-.markdown-body ol,
-.markdown-body blockquote,
-.markdown-body table,
-.markdown-body pre {
+.page-content p,
+.page-content ul,
+.page-content ol,
+.page-content blockquote,
+.page-content table,
+.page-content pre {
   margin-top: 0;
   margin-bottom: 16px;
 }
 
-.markdown-body ul,
-.markdown-body ol {
+.page-content ul,
+.page-content ol {
   padding-left: 2em;
 }
 
-.markdown-body li + li {
+.page-content li + li {
   margin-top: 0.25em;
 }
 
-.markdown-body blockquote {
+.page-content blockquote {
   padding: 0 1em;
   border-left: 0.25em solid var(--border-default);
   color: var(--fg-muted);
 }
 
-.markdown-body code {
+.page-content code {
   padding: 0.2em 0.4em;
   border-radius: 6px;
   background: rgb(175 184 193 / 20%);
@@ -260,7 +266,7 @@ a:hover {
   font-size: 85%;
 }
 
-.markdown-body pre {
+.page-content pre {
   overflow: auto;
   padding: 16px;
   border-radius: 6px;
@@ -268,17 +274,17 @@ a:hover {
   line-height: 1.45;
 }
 
-.markdown-body pre code {
+.page-content pre code {
   padding: 0;
   background: transparent;
   font-size: 100%;
 }
 
-.markdown-body img {
+.page-content img {
   max-width: 100%;
 }
 
-.markdown-body table {
+.page-content table {
   display: block;
   width: max-content;
   max-width: 100%;
@@ -287,27 +293,61 @@ a:hover {
   border-collapse: collapse;
 }
 
-.markdown-body th,
-.markdown-body td {
+.page-content th,
+.page-content td {
   padding: 6px 13px;
   border: 1px solid var(--border-default);
 }
 
-.markdown-body th {
+.page-content th {
   font-weight: 600;
   background: var(--canvas-subtle);
 }
 
-.markdown-body tr:nth-child(2n) {
+.page-content tr:nth-child(2n) {
   background: var(--canvas-subtle);
 }
 
-.markdown-body hr {
+.page-content hr {
   height: 0.25em;
   margin: 24px 0;
   padding: 0;
   border: 0;
   background: var(--border-muted);
+}
+
+.article-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.article-card {
+  padding: 18px 20px;
+  border: 1px solid var(--border-muted);
+  border-radius: 8px;
+  background: var(--page-bg);
+}
+
+.article-card h2 {
+  margin: 4px 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+}
+
+.article-card p {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+.article-date {
+  color: var(--fg-muted);
+  font-size: 13px;
+}
+
+.article-empty {
+  color: var(--fg-muted);
 }
 
 .intro {

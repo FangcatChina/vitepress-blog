@@ -5,7 +5,7 @@ const { page, site } = useData()
 
 const navigation = [
   { label: 'Home', href: '/', page: 'index.md' },
-  { label: 'Blog', href: '/blog', page: 'blog/index.md' },
+  { label: 'Blog', href: '/blog', page: 'blog.md' },
   { label: 'Contacts', href: '/contacts', page: 'contacts.md' }
 ]
 </script>
@@ -14,7 +14,7 @@ const navigation = [
   <div class="site-shell">
     <header class="site-header">
       <a class="brand" href="/" aria-label="Go to home">
-        <span class="brand-avatar" aria-hidden="true">F</span>
+        <span class="brand-avatar" aria-hidden="true"><img class="brand-avatar" src="/avatar.png"></span>
         <span>{{ site.title }}</span>
       </a>
       <span class="header-caption">Personal portfolio</span>
@@ -43,7 +43,7 @@ const navigation = [
       </aside>
 
       <main class="main-content">
-        <article class="markdown-body">
+        <article :class="page.relativePath.startsWith('blog/') ? 'markdown-body' : 'page-content'">
           <Content />
         </article>
         <footer class="site-footer">

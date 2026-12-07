@@ -1,16 +1,36 @@
+---
+title: Blog
+---
+
+<script setup lang="ts">
+import { data as articles } from './.vitepress/loaders/articles.data'
+
+function formatDate(date: string) {
+  if (!date) return ''
+
+  return new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC'
+  }).format(new Date(`${date}T12:00:00Z`))
+}
+</script>
+
 # Blog
 
 Notes, tutorials, project write-ups, and things I learn along the way.
 
-Use this page as a blog index. Add new Markdown files in the project root and link them here, or organize them in a folder and add the folder to the navigation in `.vitepress/theme/Layout.vue`.
+<div v-if="articles.length" class="article-list">
+  <article v-for="article in articles" :key="article.url" class="article-card">
+    <time v-if="article.date" class="article-date" :datetime="article.date">
+      {{ formatDate(article.date) }}
+    </time>
+    <h2>
+      <a :href="article.url">{{ article.title }}</a>
+    </h2>
+    <p v-if="article.description">{{ article.description }}</p>
+  </article>
+</div>
 
-## Recent writing
-
-- **First post title** — A short sentence about what the post covers. [Read more](#)
-- **Another post title** — A note about a project, a lesson, or an idea worth sharing. [Read more](#)
-
-## Markdown notes
-
-Write posts with standard Markdown: headings, links, lists, images, tables, and fenced code blocks are styled to feel familiar to GitHub readers.
-
-> Replace these starter entries with your own writing when you are ready.
+<p v-else class="article-empty">No articles published yet.</p>
