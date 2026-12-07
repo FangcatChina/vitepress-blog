@@ -4,7 +4,7 @@ home: true
 
 # Hello, I'm **Fangcat_Dev**
 
-I'm a high school senior interested in Linux and operating systems, aiming to improve the productivity and accessibility of Linux for everyone.
+I'm a senior high student interested in Linux and operating systems, aiming to improve the productivity and accessibility of Linux for everyone.
 
 > Again and again, casting a ghostly vote of dissent.
 >
