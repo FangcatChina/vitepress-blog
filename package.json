@@ -9,5 +9,8 @@
     "github-markdown-css": "^5.9.0",
     "vitepress": "^1.6.4",
     "vue": "^3.5.45"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
   }
 }
