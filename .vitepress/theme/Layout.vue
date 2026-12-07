@@ -6,7 +6,8 @@ const { page, site } = useData()
 const navigation = [
   { label: 'Home', href: '/', page: 'index.md' },
   { label: 'Blog', href: '/blog', page: 'blog.md' },
-  { label: 'Contacts', href: '/contacts', page: 'contacts.md' }
+  { label: 'Contacts', href: '/contacts', page: 'contacts.md' },
+  { label: 'Friends', href: '/friends', page: 'friends.md' }
 ]
 </script>
 
