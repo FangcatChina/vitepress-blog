@@ -1,7 +1,34 @@
 <script setup lang="ts">
 import { useData } from 'vitepress'
 
-const { page, site } = useData()
+const { page, site, frontmatter } = useData()
+
+function formatDate(date: string) {
+  if (!date) return ''
+
+  const isoDate = date.match(/^(\d{4}-\d{2}-\d{2})/)
+  if (!isoDate) return date
+
+  const parsed = new Date(`${isoDate[1]}T12:00:00Z`)
+  if (Number.isNaN(parsed.getTime())) return date
+
+  return new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: 'UTC'
+  }).format(parsed)
+}
+
+function getArticleDate(value: unknown) {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? '' : value.toISOString().slice(0, 10)
+  }
+  if (!value) return ''
+
+  const match = String(value).trim().match(/^(\d{4}-\d{2}-\d{2})/)
+  return match ? match[1] : ''
+}
 
 const navigation = [
   { label: 'Home', href: '/', page: 'index.md' },
@@ -45,6 +72,22 @@ const navigation = [
 
       <main class="main-content">
         <article :class="page.relativePath.startsWith('blog/') ? 'markdown-body' : 'page-content'">
+          <div
+            v-if="page.relativePath.startsWith('blog/') && (frontmatter.cover || frontmatter.coverImage || frontmatter.image)"
+            class="article-cover-detail"
+          >
+            <img
+              :src="frontmatter.cover || frontmatter.coverImage || frontmatter.image"
+              :alt="frontmatter.title || ''"
+            >
+          </div>
+          <time
+            v-if="page.relativePath.startsWith('blog/') && getArticleDate(frontmatter.date || frontmatter.publishDate || frontmatter.publishedAt)"
+            class="article-detail-date"
+            :datetime="getArticleDate(frontmatter.date || frontmatter.publishDate || frontmatter.publishedAt)"
+          >
+            Published on {{ formatDate(getArticleDate(frontmatter.date || frontmatter.publishDate || frontmatter.publishedAt)) }}
+          </time>
           <Content />
         </article>
         <footer class="site-footer">
