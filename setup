@@ -1,0 +1,7 @@
+# !/bin/bash
+
+git clone https://github.com/FangcatChina/posts
+ln -s ./posts/blog ./blog
+ln -s ./posts/public ./public
+
+npm install
